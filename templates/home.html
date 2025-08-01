@@ -1,0 +1,77 @@
+{%extends "base.html" %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+ 
+        <div class="d-flex justify-content-around align-items-center gap-5 p-5">
+            <div class="col-2 d-flex flex-column p-4">
+
+                <!-- musicians radio list -->
+                {% for musi in musicians %}
+                            
+                            <a href="{% url 'filtered_items' musi.slug %}"> &diams; {{musi.First_name}} </a>
+                {% endfor %}
+
+            </div>
+            <div class="col-10 d-flex flex-wrap justify-content-center align-items-center gap-5">
+                 <h3>Filtered album : {{filtered_album | length }}</h3>
+                <!-- filtered album cards -->
+                {% if filtered_album %}
+                    
+                        {% for alb in filtered_album %}
+
+                            <div class="card" style="width: 18rem;">
+                            <div class="card-body mx-2 ">
+                                <h5 class="card-title">Album Name : {{alb.album_name}}</h5>
+                                <h6 class="card-subtitle mb-2 text-body-secondary">Release_Date : {{alb.Release_date}}</h6>
+                                <p class="card-text">Ratings : {{alb.Rating}}</p>
+                                <a href="#" class="card-link">Card link</a>
+                            </div>
+                            </div>
+
+                        {% endfor %}
+                    {% else %}
+                    
+                        <p> No album Release </p>
+                    {% endif%}
+
+            </div>
+        </div>
+
+
+ <div class="d-flex justify-content-center align-items-center">
+    <table class="table ; mt-5" style="width:60%;margin:auto">
+                <thead>
+                    <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Musician_Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Tnstrument Type</th>
+                    <th scope="col">Album_Name</th>
+                    <th scope="col">Release_Date</th>
+                    <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                {% for i in album %}
+                    <tr>
+                    <th scope="row"> {{i.id}}</th>
+                    <td><a href="{% url 'edit_musician' i.musician.id %}">{{i.musician.First_name}}</a></td>
+                    <td>{{i.musician.Email}}</td>
+                    <td>{{i.Rating}}</td>
+                    <td>{{i.musician.Instrument_type}}</td>
+                    <td>{{i.album_name}}</td>
+                    <td>{{i.Release_date}}</td>
+                    <td >
+                        <a class="btn btn-warning mx-2" href="{% url 'edit' i.id %}">Edit</a>
+                        <a class="btn btn-danger mx-2" href="{% url 'delete' i.id %}">Delete</a>
+                    </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+   </div>
+
+
+{% endblock %}
